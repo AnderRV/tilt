@@ -1,0 +1,278 @@
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --paper: #f4f1ea;
+  --ink: #2b2a27;
+  --muted: #7a746a;
+  --slate: #3a3f4b;
+  --well: #474d5b;
+  --gap: 4px;
+  --slide-ms: 140ms;
+}
+body {
+  margin: 0; padding: 16px; font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 50% 0, #fbf9f4 0, var(--paper) 60%);
+  color: var(--ink); min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+}
+h1 { margin: 8px 0 16px; font-size: 40px; letter-spacing: 0.04em; font-weight: 800; }
+#board {
+  width: min(100%, 480px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr);
+  gap: var(--gap); padding: 8px; background: var(--slate); border-radius: 16px;
+  box-shadow: 0 10px 24px rgb(58 63 75 / 0.25), inset 0 2px 0 rgb(255 255 255 / 0.06);
+  touch-action: none; user-select: none; overflow: hidden; isolation: isolate;
+}
+.cell { border-radius: 7px; background: var(--well); box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.25); }
+.tile { position: relative; }
+.tile::after {
+  content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; background: var(--tile);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18), inset 0 2px 0 rgb(255 255 255 / 0.35),
+    0 1px 2px rgb(0 0 0 / 0.3);
+}
+.sym {
+  position: absolute; z-index: 2; inset: 0; display: grid; place-items: center;
+  font-size: min(5vw, 26px); line-height: 1; color: rgb(0 0 0 / 0.6); pointer-events: none;
+}
+.slide .sym { animation: slide var(--slide-ms) cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+#target .sym { font-size: 15px; }
+#board:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 4px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.c0 { --tile: #e5484d; }
+.c1 { --tile: #30a46c; }
+.c2 { --tile: #3e63dd; }
+.c3 { --tile: #f5d90a; }
+.c4 { --tile: #8e4ec6; }
+.c5 { --tile: #f76b15; }
+.c6 { --tile: #12a594; }
+.c7 { --tile: #f8f8f8; }
+.slide::after { animation: slide var(--slide-ms) cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+@keyframes slide {
+  from {
+    transform: translate(
+      calc(var(--dx) * (100% + var(--gap))),
+      calc(var(--dy) * (100% + var(--gap)))
+    );
+  }
+  to { transform: none; }
+}
+/* No-op tilt (T-028): a short shake so the press is visibly registered. */
+#board.bump { animation: bump 160ms ease-out; }
+@keyframes bump {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide::after, .slide .sym, #board.bump { animation: none; }
+}
+.hud {
+  display: flex; gap: 20px; align-items: center; margin-bottom: 12px;
+  padding: 10px 18px; background: #fffdf8; border-radius: 14px;
+  box-shadow: 0 1px 0 #e4ded2, 0 4px 12px rgb(58 63 75 / 0.08);
+}
+.stack { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* T-041: TILTS/PAR stacked right beside the target, so the card has no dead space. */
+.scores { display: flex; flex-direction: column; gap: 10px; }
+.label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+#target {
+  width: 160px; aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr);
+  gap: 1px; padding: 3px; background: var(--slate); border-radius: 6px;
+}
+#target .cell, #target .tile::after { border-radius: 2px; box-shadow: none; }
+#moves, #par { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+#status { min-height: 22px; line-height: 22px; margin: 0 0 8px; font-weight: 700; color: #1f7a4d; }
+body.won #board { outline: 4px solid #30a46c; outline-offset: 3px; }
+@media (max-width: 420px) {
+  body { padding: 12px 16px; }
+  h1 { font-size: 32px; margin: 4px 0 12px; }
+  #board { padding: 6px; border-radius: 12px; --gap: 3px; gap: 3px; }
+  .cell { border-radius: 5px; }
+  .hud { gap: 18px; padding: 8px 14px; }
+  #target { width: 144px; } /* T-041: cells ≥ 16px */
+  #target .sym { font-size: 11px; }
+}
+
+#win { margin: 1rem 0 0.5rem; text-align: center; }
+#win[hidden] { display: none; }
+.stats { display: flex; gap: 1.5rem; justify-content: center; margin: 0 0 0.75rem; }
+.stats div { display: flex; flex-direction: column-reverse; align-items: center; }
+.stats dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.75; }
+.stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+/* T-042: one win panel — result message, stats, then Share as the dominant, full-width action. */
+#win { max-width: 320px; width: 100%; padding: 16px; box-sizing: border-box; border-radius: 12px; background: rgb(58 63 75 / 0.06); }
+#win #status { margin: 0 0 0.75rem; font-size: 1.25rem; font-weight: 700; }
+#share { font: inherit; font-size: 1.125rem; font-weight: 700; width: 100%; min-height: 52px; padding: 0.75rem 1.5rem; border-radius: 8px; border: 0; background: #2e7d32; color: #fff; cursor: pointer; }
+#share:hover { background: #256528; }
+.controls { display: flex; gap: 0.75rem; justify-content: center; margin: 0.5rem 0; }
+.controls button { font: inherit; min-width: 44px; min-height: 44px; padding: 0.5rem 1.25rem; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+#share-msg { display: block; margin-top: 0.25rem; white-space: pre-line; }
+.days { align-items: center; flex-wrap: nowrap; }
+.days .label { margin: 0; text-align: center; flex: 1 1 auto; }
+.days { gap: 0.5rem; padding: 0 16px; }
+.controls.days button { white-space: nowrap; padding: 0.5rem 0.75rem; font-size: 0.875rem; flex: none; }
+.days .label { white-space: nowrap; }
+/* T-032: on phones the label gets its own row above the day buttons, so it stays on one line. */
+/* T-037: button hierarchy. Game actions = solid, meta = ghost (grouped apart), day nav = compact chevrons. */
+.actions { gap: 1.5rem; align-items: center; }
+.actions .group { display: flex; gap: 0.5rem; }
+.controls .game button { background: var(--slate); color: #fff; border-color: var(--slate); font-weight: 600; }
+.controls .game button:hover:not(:disabled) { background: var(--ink); }
+.controls .meta { padding-left: 1.5rem; border-left: 1px solid #d9d2c4; }
+.controls .meta button { border-color: transparent; padding: 0.5rem 0.75rem; }
+.controls .meta button:hover { background: rgb(58 63 75 / 0.08); }
+.controls.days button.nav {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; border-color: transparent;
+  font-size: 1.75rem; line-height: 1; display: grid; place-items: center;
+}
+.controls.days button.nav:hover:not(:disabled) { background: rgb(58 63 75 / 0.08); }
+.days { max-width: 360px; width: 100%; }
+.controls button:disabled,
+.controls .game button:disabled { opacity: 0.35; border-color: transparent; background: transparent; color: var(--ink); }
+@media (max-width: 420px) {
+  .actions { gap: 0.75rem; }
+  .controls .meta { padding-left: 0.75rem; }
+  .controls .game button { padding: 0.5rem 1rem; }
+  /* T-039: on phones the title and the compact day row sit tight, so the target card moves up. */
+  h1 { margin: 0; line-height: 1; }
+  .controls.days { margin: 0 0 4px; }
+}
+.controls button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.play { position: relative; width: min(100%, 480px); display: flex; flex-direction: column; align-items: center; }
+.play #board { width: 100%; scroll-margin: 16px; } /* keep the win/focus outline on screen when focus scrolls the board into view */
+@media (min-width: 900px) {
+  /* Wide screens (T-020): the result sits beside the board so Share is visible without scrolling.
+     Room for the panel is always reserved on the right, so the board never moves on win and the
+     panel never overflows horizontally (needs 480 + 264 + body padding < 900px). */
+  .play { margin-right: 264px; }
+  /* T-042: panel centred vertically against the board. */
+  .play #win { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin: 0 0 0 24px; width: 240px; }
+  /* T-041: desktop target cells ≥ 20px at any height ((176 - 6 - 7) / 8 ≈ 20.4px). */
+  #target { width: 176px; }
+  #target .sym { font-size: 14px; }
+}
+@media (min-width: 1040px) {
+  /* T-031: wide enough to reserve the panel's room on both sides (480 + 2 × 264 + padding),
+     so the board is centred under the header and still never moves on win. */
+  .play { margin-right: 0; }
+}
+@media (max-width: 899px) {
+  /* T-042: #status moved into #win; keep the 30px it occupied above the board
+     (22px line + 8px margin) so the board keeps its mobile position. */
+  .play { margin-top: 30px; }
+  /* T-046: on phones the page is tight in height; nothing sits in that gap any more,
+     so trim it and let the win panel clear the fold at 375×812. */
+  @media (max-width: 420px) { .play { margin-top: 8px; } }
+  /* Compact panel so Share stays fully on screen below the board at 375×812:
+     message on top, then stats and Share side by side. */
+  #win:not([hidden]) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 4px; margin: 10px 0 0; padding: 4px 12px; }
+  #win #status { grid-column: 1 / -1; min-height: 0; margin: 0; font-size: 1rem; }
+  .stats { gap: 1rem; margin: 0; font-size: 0.875rem; }
+  #share { min-height: 44px; padding: 0.5rem 1rem; font-size: 1rem; }
+}
+
+/* Stats dialog (T-017) */
+#stats-dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 20px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  text-align: center;
+}
+/* T-023: fit the whole game at desktop heights (e.g. 1280×800) without scrolling. */
+@media (min-width: 900px) and (max-height: 960px) {
+  body { padding: 8px 16px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .controls { margin: 0.25rem 0; }
+  .hud { margin-bottom: 4px; padding: 6px 16px; }
+  .scores { gap: 6px; }
+  #status { margin: 0 0 4px; }
+  .play, #board { width: min(100%, 480px, calc(100vh - 394px - var(--banner, 0px))); }
+}
+/* T-035 (decision D): between 900 and 1039px reserve the panel's room on both sides and shrink the
+   board to fit, so it stays centred, never moves on win, and Share stays visible beside it. */
+@media (min-width: 900px) and (max-width: 1039px) {
+  .play { margin: 0 264px; width: min(480px, calc(100% - 528px)); }
+}
+@media (min-width: 900px) and (max-width: 1039px) and (max-height: 960px) {
+  .play { width: min(480px, calc(100% - 528px), calc(100vh - 394px - var(--banner, 0px))); }
+}
+#stats-dialog::backdrop, #help-dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+#stats-dialog h2, #help-dialog h2 { margin: 0 0 12px; font-size: 1.1rem; }
+/* T-040 (decision B): today's result + Share in the dialog once today is solved. */
+#dlg-today { margin: 12px 0; padding-top: 12px; border-top: 1px solid #d9d2c4; }
+#dlg-today[hidden] { display: none; }
+#dlg-result { margin: 0 0 8px; font-weight: 700; }
+#dlg-share { font: inherit; font-weight: 700; width: 100%; min-height: 44px; padding: 0.5rem 1rem; border-radius: 8px; border: 0; background: #2e7d32; color: #fff; cursor: pointer; }
+#dlg-share:hover { background: #256528; }
+#dlg-share:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+#dlg-share-msg { display: block; margin-top: 0.25rem; white-space: pre-line; }
+
+/* How to play (T-030) */
+#help-dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 20px 24px;
+  max-width: min(360px, calc(100vw - 32px));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  text-align: center;
+}
+.help-list { text-align: left; margin: 0; padding-left: 1.2rem; line-height: 1.45; }
+.help-list li + li { margin-top: 4px; }
+/* Mini-board: a row of three tiles that slides to the left wall, pauses, and resets. */
+/* Same slate board, wells, tile bevel, palette and glyphs as #board (T-038). */
+.help-demo {
+  --cell: 32px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, var(--cell));
+  grid-auto-rows: var(--cell);
+  gap: var(--gap);
+  padding: 6px;
+  width: max-content;
+  margin: 0 auto 12px;
+  background: var(--slate);
+  border-radius: 10px;
+}
+.help-demo .demo-tile {
+  position: absolute;
+  top: 6px;
+  width: var(--cell);
+  height: var(--cell);
+  animation: help-slide 2.4s ease-in infinite;
+}
+.help-demo .sym { font-size: 18px; }
+.help-demo .demo-tile:nth-of-type(6) { --from: 1; --to: 0; }
+.help-demo .demo-tile:nth-of-type(7) { --from: 3; --to: 1; }
+.help-demo .demo-tile:nth-of-type(8) { --from: 4; --to: 2; }
+.help-demo .demo-tile { --pos-from: calc(6px + var(--from) * (var(--cell) + var(--gap))); --pos-to: calc(6px + var(--to) * (var(--cell) + var(--gap))); }
+@keyframes help-slide {
+  0%, 25% { left: var(--pos-from); }
+  50%, 100% { left: var(--pos-to); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-demo .demo-tile { animation: none; left: var(--pos-to); }
+}
+#help-open { min-width: 44px; }
+#help-close,
+#stats-close { font: inherit; min-width: 44px; min-height: 44px; margin-top: 12px; padding: 0.5rem 1.25rem; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+
+/* T-031: in normal flow above the title, so it never covers the board or controls. */
+body.test-mode { --banner: 32px; }
+#test-banner {
+  margin: 0 0 4px;
+  line-height: 20px;
+  white-space: nowrap;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #fde68a;
+  color: #422006;
+  font-size: 0.85rem;
+  text-align: center;
+}

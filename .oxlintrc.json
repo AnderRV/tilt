@@ -1,0 +1,7 @@
+{
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    // Share handler is reassigned on each win on purpose so repeated wins never stack duplicate handlers.
+    "unicorn/prefer-add-event-listener": "off"
+  }
+}

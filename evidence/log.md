@@ -1,0 +1,392 @@
+- 2026-11-10 14:17  [dry] would build T-001 (Scaffold the project and the check command) in <worktrees>/T-001
+- 2026-11-10 14:36  T-001 → building
+- 2026-11-10 14:36  factory bug: worktree args in wrong order; fixed by owner, T-001 back to ready
+- 2026-11-10 14:36  T-001 → building
+- 2026-11-10 14:38  T-001 review round 1: pass (0 findings)
+- 2026-11-10 14:38  T-001 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 14:39  T-002 → building
+- 2026-11-10 14:41  T-002 implement: $0.72, 9 turns, 69s
+- 2026-11-10 14:41  T-002 review: $0.25, 4 turns, 9s
+- 2026-11-10 14:41  T-002 review round 1: pass (0 findings)
+- 2026-11-10 14:41  T-002 → needs-approval (branch t/T-002, see runs/T-002/)
+- 2026-11-10 14:41  T-003 → building
+- 2026-11-10 14:41  T-003 implement: $0.54, 6 turns, 21s
+- 2026-11-10 14:41  T-003 → needs-decision (see decisions/T-003.md)
+- 2026-11-10 14:41  T-004 → building
+- 2026-11-10 14:42  T-004 implement: $0.47, 4 turns, 21s
+- 2026-11-10 14:42  T-004 → needs-decision (see decisions/T-004.md)
+- 2026-11-10 14:42  T-005 → building
+- 2026-11-10 14:44  T-005 implement: $0.98, 24 turns, 116s
+- 2026-11-10 14:44  T-005 review: $0.27, 7 turns, 12s
+- 2026-11-10 14:44  T-005 review round 1: pass (0 findings)
+- 2026-11-10 14:44  T-005 → needs-approval (branch t/T-005, see runs/T-005/)
+- 2026-11-10 15:12  factory fix: tickets now declare depends; a ticket starts only when its dependencies are live (after T-005 duplicated the T-002 engine)
+- 2026-11-10 15:12  T-002 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 15:12  T-003 → ready (answered: A — wait for T-002, then build on main)
+- 2026-11-10 15:12  T-004 → ready (answered: A — exact colours)
+- 2026-11-10 15:12  owner: T-005 rejected (duplicated the engine); kept as t/T-005-attempt1, back to ready
+- 2026-11-10 15:12  T-003 → building
+- 2026-11-10 15:13  T-003 implement: $0.87, 20 turns, 84s
+- 2026-11-10 15:14  T-003 review: $0.28, 7 turns, 15s
+- 2026-11-10 15:14  T-003 review round 1: pass (0 findings)
+- 2026-11-10 15:14  T-003 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 15:14  T-004 → building
+- 2026-11-10 15:16  T-004 implement: $1.17, 28 turns, 121s
+- 2026-11-10 15:16  T-004 review: $0.26, 4 turns, 15s
+- 2026-11-10 15:16  T-004 review round 1: pass (0 findings)
+- 2026-11-10 15:16  T-004 → needs-approval (branch t/T-004, see runs/T-004/)
+- 2026-11-10 15:16  T-005 → building
+- 2026-11-10 15:17  T-005 implement: $0.57, 9 turns, 30s
+- 2026-11-10 15:17  T-005 → needs-decision (see decisions/T-005.md)
+- 2026-11-10 15:17  T-004 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 15:17  T-005 → ready (answered: A — fixed launch date 2026-12-01 (UTC) is Tilt #1; before that, show a pre-launch fallback)
+- 2026-11-10 15:17  T-005 → building
+- 2026-11-10 15:19  T-005 implement: $1.03, 27 turns, 101s
+- 2026-11-10 15:19  T-005 review: $0.26, 3 turns, 8s
+- 2026-11-10 15:19  T-005 review round 1: pass (0 findings)
+- 2026-11-10 15:19  T-005 → needs-approval (branch t/T-005, see runs/T-005/)
+- 2026-11-10 15:33  T-005 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 15:33  owner: T-006 inbox → ready
+- 2026-11-10 15:33  T-006 → building
+- 2026-11-10 15:36  T-006 implement: $1.42, 49 turns, 177s
+- 2026-11-10 15:37  T-006 review: $0.29, 7 turns, 18s
+- 2026-11-10 15:37  T-006 review round 1: pass (0 findings)
+- 2026-11-10 15:37  T-006 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 20:31  owner: batch 2 queued (difficulty, polish, share/stats, accessibility, lint+perf)
+- 2026-11-10 20:31  T-007 → building
+- 2026-11-10 20:33  T-007 implement: $1.25, 23 turns, 92s
+- 2026-11-10 20:33  T-007 → needs-decision (see decisions/T-007.md)
+- 2026-11-10 20:33  T-008 → building
+- 2026-11-10 20:33  T-008 implement: $0.50, 4 turns, 19s
+- 2026-11-10 20:33  T-008 → needs-decision (see decisions/T-008.md)
+- 2026-11-10 20:33  nothing ready (or waiting on dependencies)
+- 2026-11-10 20:35  T-007 → ready (answered: A — reject easy boards, par 4–7 every day)
+- 2026-11-10 20:35  T-008 → ready (answered: A — warm paper)
+- 2026-11-10 20:35  T-007 → building
+- 2026-11-10 20:35  T-007 → failed (spawnSync claude ENOENT)
+- 2026-11-10 20:35  T-008 → building
+- 2026-11-10 20:35  T-008 → failed (spawnSync claude ENOENT)
+- 2026-11-10 20:35  nothing ready (or waiting on dependencies)
+- 2026-11-10 20:35  factory infra failure: claude binary missing mid-run (likely an auto-update); T-007/T-008 back to ready
+- 2026-11-10 20:36  T-007 → building
+- 2026-11-10 20:38  T-007 implement: $1.53, 49 turns, 157s
+- 2026-11-10 20:39  T-007 review: $0.26, 3 turns, 9s
+- 2026-11-10 20:39  T-007 review round 1: pass (0 findings)
+- 2026-11-10 20:39  T-007 → needs-approval (branch t/T-007, see runs/T-007/)
+- 2026-11-10 20:39  T-008 → building
+- 2026-11-10 20:43  T-008 implement: $1.75, 51 turns, 268s
+- 2026-11-10 20:43  T-008 review: $0.26, 5 turns, 8s
+- 2026-11-10 20:43  T-008 review round 1: pass (0 findings)
+- 2026-11-10 20:43  T-008 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 20:43  T-010 → building
+- 2026-11-10 20:46  T-010 implement: $1.22, 39 turns, 141s
+- 2026-11-10 20:46  T-010 review: $0.29, 6 turns, 27s
+- 2026-11-10 20:46  T-010 review round 1: fix (5 findings)
+- 2026-11-10 20:48  T-010 implement: $0.93, 25 turns, 88s
+- 2026-11-10 20:48  T-010 review: $0.28, 4 turns, 12s
+- 2026-11-10 20:48  T-010 review round 2: pass (6 findings)
+- 2026-11-10 20:48  T-010 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 20:48  T-011 → building
+- 2026-11-10 20:48  T-011 implement: $0.54, 6 turns, 24s
+- 2026-11-10 20:48  T-011 → needs-decision (see decisions/T-011.md)
+- 2026-11-10 20:48  nothing ready (or waiting on dependencies)
+- 2026-11-10 20:54  T-007 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 20:54  T-011 → ready (answered: C — use a TS-7-native linter (oxlint or Biome) as the lint gate)
+- 2026-11-10 20:54  T-009 → building
+- 2026-11-10 20:56  T-009 implement: $1.00, 23 turns, 103s
+- 2026-11-10 20:56  T-009 review: $0.28, 5 turns, 10s
+- 2026-11-10 20:56  T-009 review round 1: pass (0 findings)
+- 2026-11-10 20:56  T-009 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 20:56  T-011 → building
+- 2026-11-10 20:59  T-011 implement: $1.09, 32 turns, 129s
+- 2026-11-10 20:59  T-011 review: $0.25, 3 turns, 9s
+- 2026-11-10 20:59  T-011 review round 1: pass (0 findings)
+- 2026-11-10 20:59  T-011 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 21:05  owner playtest: "can't win" — no undo/restart, a wrong tilt can make the target unreachable; T-012 queued
+- 2026-11-10 21:05  T-012 → building
+- 2026-11-10 21:06  owner played and couldn't win: no undo/restart, no other days; T-012 queued
+- 2026-11-10 21:08  T-012 implement: $1.39, 46 turns, 160s
+- 2026-11-10 21:08  T-012 review: $0.28, 4 turns, 16s
+- 2026-11-10 21:08  T-012 review round 1: pass (3 findings)
+- 2026-11-10 21:08  T-012 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 21:08  T-013 → building
+- 2026-11-10 21:12  T-013 implement: $1.84, 59 turns, 240s
+- 2026-11-10 21:13  T-013 review: $0.28, 4 turns, 15s
+- 2026-11-10 21:13  T-013 review round 1: pass (3 findings)
+- 2026-11-10 21:13  T-013 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 21:14  T-014 → building
+- 2026-11-10 21:18  T-014 implement: $1.58, 36 turns, 255s
+- 2026-11-10 21:18  T-014 review: $0.35, 8 turns, 29s
+- 2026-11-10 21:18  T-014 review round 1: fix (5 findings)
+- 2026-11-10 21:24  T-014 implement: $1.40, 42 turns, 351s
+- 2026-11-10 21:25  T-014 review: $0.34, 7 turns, 19s
+- 2026-11-10 21:25  T-014 review round 2: pass (0 findings)
+- 2026-11-10 21:25  T-015 filed in inbox from T-014: Switching day silently throws away an in-progress game
+- 2026-11-10 21:25  T-016 filed in inbox from T-014: "Previous day" keeps going back past launch day forever
+- 2026-11-10 21:25  T-017 filed in inbox from T-014: After a reload, today's solved puzzle and the stats are gone
+- 2026-11-10 21:25  T-018 filed in inbox from T-014: Share text says "moves" while the game says "tilts"
+- 2026-11-10 21:25  T-019 filed in inbox from T-014: Winning pushes the solved board below the fold
+- 2026-11-10 21:25  T-014 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 21:25  owner: triaged QA bugs T-015..T-019 → ready
+- 2026-11-10 21:25  nothing ready (or waiting on dependencies)
+- 2026-11-10 21:25  [dry] would build T-015 (Switching day silently throws away an in-progress game) in <worktrees>/T-015
+- 2026-11-10 21:25  factory bug: empty depends: read the next line as a dependency; QA tickets were blocked. Fixed.
+- 2026-11-10 21:25  T-015 → building
+- 2026-11-10 21:26  T-015 implement: $0.46, 3 turns, 17s
+- 2026-11-10 21:26  T-015 → needs-decision (see decisions/T-015.md)
+- 2026-11-10 21:26  T-016 → building
+- 2026-11-10 21:26  T-016 implement: $0.48, 3 turns, 16s
+- 2026-11-10 21:26  T-016 → needs-decision (see decisions/T-016.md)
+- 2026-11-10 21:26  T-017 → building
+- 2026-11-10 21:29  T-017 implement: $1.27, 39 turns, 151s
+- 2026-11-10 21:29  T-017 → needs-decision (see decisions/T-017.md)
+- 2026-11-10 21:29  T-018 → building
+- 2026-11-10 21:29  T-018 implement: $0.64, 11 turns, 28s
+- 2026-11-10 21:29  T-018 review: $0.23, 3 turns, 6s
+- 2026-11-10 21:29  T-018 review round 1: pass (0 findings)
+- 2026-11-10 21:29  T-018 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 21:29  T-019 → building
+- 2026-11-10 21:32  T-019 implement: $1.39, 44 turns, 179s
+- 2026-11-10 21:33  T-019 review: $0.25, 3 turns, 12s
+- 2026-11-10 21:33  T-019 review round 1: pass (4 findings)
+- 2026-11-10 21:33  T-020 filed in inbox from T-019: Share button is below the fold after winning on a 1280×800 d
+- 2026-11-10 21:33  T-021 filed in inbox from T-019 review: Follow-ups from the T-019 review
+- 2026-11-10 21:33  T-019 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:03  T-015 → ready (answered: A — keep each day's progress in memory for the session)
+- 2026-11-10 22:03  T-016 → ready (answered: A — stop at launch day)
+- 2026-11-10 22:03  T-017 → ready (answered: C — a Stats button that opens the panel)
+- 2026-11-10 22:03  owner: T-020, T-021 → ready
+- 2026-11-10 22:03  T-015 → building
+- 2026-11-10 22:05  T-015 implement: $0.87, 20 turns, 79s
+- 2026-11-10 22:05  T-015 review: $0.25, 3 turns, 8s
+- 2026-11-10 22:05  T-015 review round 1: pass (0 findings)
+- 2026-11-10 22:05  T-022 filed in inbox from T-015: Arrow keys tilt the board while a button has focus
+- 2026-11-10 22:05  T-015 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:05  T-016 → building
+- 2026-11-10 22:07  T-016 implement: $1.16, 31 turns, 119s
+- 2026-11-10 22:07  T-016 review: $0.25, 3 turns, 8s
+- 2026-11-10 22:07  T-016 review round 1: pass (0 findings)
+- 2026-11-10 22:07  T-016 → failed (Command failed: git merge --no-ff -qm "merge T-016: "Previous day" keeps going back past launch day forever" t/T-016
+merge: day keeps going back past launch day forever - not something we can merge
+)
+- 2026-11-10 22:07  T-017 → building
+- 2026-11-10 22:10  T-017 implement: $1.43, 33 turns, 148s
+- 2026-11-10 22:10  T-017 review: $0.28, 4 turns, 19s
+- 2026-11-10 22:10  T-017 review round 1: fix (5 findings)
+- 2026-11-10 22:12  T-017 implement: $1.22, 33 turns, 102s
+- 2026-11-10 22:12  T-017 review: $0.28, 5 turns, 15s
+- 2026-11-10 22:12  T-017 review round 2: fix (3 findings)
+- 2026-11-10 22:13  T-017 implement: $0.58, 8 turns, 23s
+- 2026-11-10 22:13  T-017 review: $0.27, 3 turns, 12s
+- 2026-11-10 22:13  T-017 review round 3: fix (4 findings)
+- 2026-11-10 22:13  T-017 → failed (still failing after 2 fix rounds)
+- 2026-11-10 22:13  T-020 → building
+- 2026-11-10 22:15  T-020 implement: $1.11, 33 turns, 103s
+- 2026-11-10 22:15  T-020 review: $0.26, 4 turns, 17s
+- 2026-11-10 22:15  T-020 review round 1: fix (3 findings)
+- 2026-11-10 22:17  T-020 implement: $0.98, 24 turns, 112s
+- 2026-11-10 22:17  T-020 review: $0.24, 2 turns, 8s
+- 2026-11-10 22:17  T-020 review round 2: pass (0 findings)
+- 2026-11-10 22:17  T-023 filed in inbox from T-020: Page scrolls ~126px at 1280×800 before the player does anyth
+- 2026-11-10 22:17  T-020 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:17  T-021 → building
+- 2026-11-10 22:18  T-021 implement: $0.61, 9 turns, 43s
+- 2026-11-10 22:19  T-021 review: $0.24, 3 turns, 15s
+- 2026-11-10 22:19  T-021 review round 1: pass (0 findings)
+- 2026-11-10 22:19  T-021 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:19  T-016 merge conflict with T-015 → loop now merges main into the branch before checks. T-017 failed 3 reviews: e2e could not run, port 4173 held by the owner's preview → T-024. Both requeued; T-022/T-023 → ready.
+- 2026-11-10 22:19  T-024 → building
+- 2026-11-10 22:20  T-024 implement: $0.70, 18 turns, 48s
+- 2026-11-10 22:20  T-024 review: $0.23, 2 turns, 10s
+- 2026-11-10 22:20  T-024 review round 1: fix (4 findings)
+- 2026-11-10 22:21  T-024 implement: $0.62, 7 turns, 45s
+- 2026-11-10 22:22  T-024 review: $0.25, 4 turns, 19s
+- 2026-11-10 22:22  T-024 review round 2: pass (0 findings)
+- 2026-11-10 22:22  T-024 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:22  T-016 → building
+- 2026-11-10 22:23  T-016 implement: $0.81, 20 turns, 64s
+- 2026-11-10 22:23  T-016 review: $0.27, 4 turns, 16s
+- 2026-11-10 22:23  T-016 review round 1: pass (0 findings)
+- 2026-11-10 22:23  T-016 → failed (Command failed: git merge --no-ff -qm "merge T-016: "Previous day" keeps going back past launch day forever" t/T-016
+merge: day keeps going back past launch day forever - not something we can merge
+)
+- 2026-11-10 22:23  T-017 → building
+- 2026-11-10 22:26  T-017 implement: $1.10, 37 turns, 149s
+- 2026-11-10 22:26  T-017 review: $0.25, 3 turns, 13s
+- 2026-11-10 22:26  T-017 review round 1: pass (3 findings)
+- 2026-11-10 22:26  T-025 filed in inbox from T-017 review: Follow-ups from the T-017 review
+- 2026-11-10 22:26  T-017 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:26  T-022 → building
+- 2026-11-10 22:26  T-022 implement: $0.50, 5 turns, 18s
+- 2026-11-10 22:26  T-022 → needs-decision (see decisions/T-022.md)
+- 2026-11-10 22:26  T-023 → building
+- 2026-11-10 22:28  T-023 implement: $0.92, 21 turns, 101s
+- 2026-11-10 22:28  T-023 review: $0.22, 3 turns, 14s
+- 2026-11-10 22:28  T-023 review round 1: pass (4 findings)
+- 2026-11-10 22:28  T-026 filed in inbox from T-023 review: Follow-ups from the T-023 review
+- 2026-11-10 22:28  T-023 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:29  factory bug: ticket titles with quotes broke the merge command; fixed, T-016 requeued
+- 2026-11-10 22:29  T-016 → building
+- 2026-11-10 22:30  T-016 implement: $0.93, 25 turns, 89s
+- 2026-11-10 22:31  T-016 review: $0.23, 3 turns, 12s
+- 2026-11-10 22:31  T-016 review round 1: pass (0 findings)
+- 2026-11-10 22:31  T-016 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:31  T-022 → ready (answered: C — ignore arrows on buttons, return focus to the board after a click)
+- 2026-11-10 22:31  owner: follow-ups → ready
+- 2026-11-10 22:31  T-022 → building
+- 2026-11-10 22:37  T-022 implement: $1.25, 36 turns, 352s
+- 2026-11-10 22:37  T-022 review: $0.24, 3 turns, 13s
+- 2026-11-10 22:37  T-022 review round 1: pass (3 findings)
+- 2026-11-10 22:37  T-027 filed in inbox from T-022 review: Follow-ups from the T-022 review
+- 2026-11-10 22:37  T-022 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:37  T-025 → building
+- 2026-11-10 22:38  T-025 implement: $0.57, 8 turns, 30s
+- 2026-11-10 22:38  T-025 review: $0.23, 3 turns, 7s
+- 2026-11-10 22:38  T-025 review round 1: pass (0 findings)
+- 2026-11-10 22:38  T-025 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:38  T-026 → building
+- 2026-11-10 22:38  T-026 implement: $0.57, 8 turns, 30s
+- 2026-11-10 22:39  T-026 review: $0.24, 4 turns, 10s
+- 2026-11-10 22:39  T-026 review round 1: pass (0 findings)
+- 2026-11-10 22:39  T-026 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:42  T-027 → dropped (review noise: confirmations and a test nit, nothing player-visible)
+- 2026-11-10 22:47  owner playtest: no-op tilts shouldn't count (T-028); wants to test past games before launch (T-029)
+- 2026-11-10 22:47  T-028 → building
+- 2026-11-10 22:48  T-028 implement: $0.90, 23 turns, 87s
+- 2026-11-10 22:49  T-028 review: $0.25, 4 turns, 10s
+- 2026-11-10 22:49  T-028 review round 1: pass (0 findings)
+- 2026-11-10 22:49  T-028 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-10 22:49  T-029 → building
+- 2026-11-10 22:51  T-029 implement: $1.09, 28 turns, 115s
+- 2026-11-10 22:51  T-029 review: $0.27, 6 turns, 16s
+- 2026-11-10 22:51  T-029 review round 1: pass (0 findings)
+- 2026-11-10 22:51  T-029 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 09:13  owner: production-readiness audit → polish batch T-030..T-034
+- 2026-11-11 09:13  T-030 → building
+- 2026-11-11 09:16  T-030 implement: $1.28, 36 turns, 167s
+- 2026-11-11 09:16  T-030 review: $0.29, 5 turns, 12s
+- 2026-11-11 09:16  T-030 review round 1: pass (0 findings)
+- 2026-11-11 09:16  T-030 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 09:16  T-031 → building
+- 2026-11-11 09:19  T-031 implement: $1.10, 27 turns, 144s
+- 2026-11-11 09:19  T-031 review: $0.25, 3 turns, 14s
+- 2026-11-11 09:19  T-031 review round 1: pass (0 findings)
+- 2026-11-11 09:19  T-035 filed in inbox from T-031 review: Follow-ups from the T-031 review
+- 2026-11-11 09:19  T-031 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 09:19  T-032 → building
+- 2026-11-11 09:23  T-032 implement: $1.73, 49 turns, 211s
+- 2026-11-11 09:23  T-032 review: $0.27, 3 turns, 15s
+- 2026-11-11 09:23  T-032 review round 1: fix (3 findings)
+- 2026-11-11 09:25  T-032 implement: $1.04, 28 turns, 112s
+- 2026-11-11 09:25  T-032 review: $0.27, 3 turns, 10s
+- 2026-11-11 09:25  T-032 review round 2: pass (0 findings)
+- 2026-11-11 09:25  T-032 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 09:25  T-033 → building
+- 2026-11-11 09:27  T-033 implement: $0.92, 19 turns, 92s
+- 2026-11-11 09:41  T-033 review: $0.27, 4 turns, 131s
+- 2026-11-11 09:41  T-033 review round 1: pass (0 findings)
+- 2026-11-11 09:41  T-036 filed in inbox from T-033: Absolute og:image URL once a domain exists
+- 2026-11-11 09:41  T-033 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 09:41  T-034 → building
+- 2026-11-11 10:31  T-034 → ready (infrastructure error, retrying once: spawnSync /opt/homebrew/bin/claude ETIMEDOUT)
+- 2026-11-11 11:10  T-034 → building
+- 2026-11-11 11:12  T-034 implement: $1.31, 40 turns, 128s
+- 2026-11-11 11:12  T-034 review: $0.31, 8 turns, 16s
+- 2026-11-11 11:12  T-034 review round 1: pass (0 findings)
+- 2026-11-11 11:12  T-037 filed in inbox from T-034: Button hierarchy: every button has the same weight
+- 2026-11-11 11:12  T-038 filed in inbox from T-034: How-to-play demo tiles don't look like the game
+- 2026-11-11 11:12  T-039 filed in inbox from T-034: Mobile: day navigation dominates the top of the screen
+- 2026-11-11 11:12  T-040 filed in inbox from T-034: Stats dialog duplicates the on-page stats
+- 2026-11-11 11:12  T-041 filed in inbox from T-034: Target card: tiny target preview and dead space
+- 2026-11-11 11:12  T-042 filed in inbox from T-034: Desktop win panel floats off to the right of the board
+- 2026-11-11 11:12  T-043 filed in inbox from T-034 review: Follow-ups from the T-034 review
+- 2026-11-11 11:12  T-034 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 11:13  owner: design-review tickets + follow-ups → ready; T-036 parked until a domain exists
+- 2026-11-11 11:13  T-035 → building
+- 2026-11-11 11:13  T-035 implement: $0.51, 4 turns, 18s
+- 2026-11-11 11:13  T-035 → needs-decision (see decisions/T-035.md)
+- 2026-11-11 11:13  T-037 → building
+- 2026-11-11 11:16  T-037 implement: $1.45, 42 turns, 204s
+- 2026-11-11 11:17  T-037 review: $0.28, 6 turns, 18s
+- 2026-11-11 11:17  T-037 review round 1: pass (0 findings)
+- 2026-11-11 11:17  T-044 filed in inbox from T-037: Flaky e2e: help dialog "closing it is remembered"
+- 2026-11-11 11:17  T-037 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 11:17  T-038 → building
+- 2026-11-11 11:19  T-038 implement: $1.08, 29 turns, 109s
+- 2026-11-11 11:19  T-038 review: $0.30, 8 turns, 30s
+- 2026-11-11 11:19  T-038 review round 1: pass (0 findings)
+- 2026-11-11 11:19  T-038 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 11:19  T-039 → building
+- 2026-11-11 11:21  T-039 implement: $0.96, 22 turns, 110s
+- 2026-11-11 11:21  T-039 review: $0.25, 5 turns, 8s
+- 2026-11-11 11:21  T-039 review round 1: pass (0 findings)
+- 2026-11-11 11:21  T-039 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 11:21  T-040 → building
+- 2026-11-11 11:22  T-040 implement: $0.53, 5 turns, 20s
+- 2026-11-11 11:22  T-040 → needs-decision (see decisions/T-040.md)
+- 2026-11-11 11:22  T-041 → building
+- 2026-11-11 11:24  T-041 implement: $1.22, 34 turns, 133s
+- 2026-11-11 11:24  T-041 review: $0.26, 3 turns, 18s
+- 2026-11-11 11:24  T-041 review round 1: fix (2 findings)
+- 2026-11-11 11:25  T-041 implement: $0.75, 14 turns, 58s
+- 2026-11-11 11:26  T-041 review: $0.28, 6 turns, 20s
+- 2026-11-11 11:26  T-041 review round 2: pass (0 findings)
+- 2026-11-11 11:26  T-045 filed in inbox from T-041 review: Follow-ups from the T-041 review
+- 2026-11-11 11:26  T-041 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 11:26  T-042 → building
+- 2026-11-11 11:28  T-042 implement: $1.08, 33 turns, 91s
+- 2026-11-11 11:28  T-042 review: $0.28, 6 turns, 15s
+- 2026-11-11 11:28  T-042 review round 1: fix (3 findings)
+- 2026-11-11 11:30  T-042 implement: $1.14, 30 turns, 154s
+- 2026-11-11 11:31  T-042 review: $0.29, 7 turns, 15s
+- 2026-11-11 11:31  T-042 review round 2: pass (0 findings)
+- 2026-11-11 11:31  T-046 filed in inbox from T-042 review: Follow-ups from the T-042 review
+- 2026-11-11 11:31  T-042 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 11:31  T-043 → building
+- 2026-11-11 11:31  T-043 implement: $0.58, 7 turns, 36s
+- 2026-11-11 11:32  T-043 review: $0.25, 4 turns, 8s
+- 2026-11-11 11:32  T-043 review round 1: pass (0 findings)
+- 2026-11-11 11:32  T-047 filed in inbox from T-043 review: Follow-ups from the T-043 review
+- 2026-11-11 11:32  T-043 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 12:10  T-035 → ready (answered: D — shrink the board in the 900–1039px band)
+- 2026-11-11 12:10  T-040 → ready (answered: B — keep inline stats; dialog shows today's result + Share)
+- 2026-11-11 12:10  owner: last batch (T-035 D, T-040 B, T-044..T-048); T-036 parked
+- 2026-11-11 12:10  T-048 → building
+- 2026-11-11 12:11  T-048 implement: $0.69, 14 turns, 57s
+- 2026-11-11 12:12  T-048 review: $0.25, 4 turns, 9s
+- 2026-11-11 12:12  T-048 review round 1: pass (0 findings)
+- 2026-11-11 12:12  T-048 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 12:12  T-035 → building
+- 2026-11-11 12:13  T-035 implement: $0.99, 28 turns, 93s
+- 2026-11-11 12:14  T-035 review: $0.26, 5 turns, 10s
+- 2026-11-11 12:14  T-035 review round 1: pass (0 findings)
+- 2026-11-11 12:14  T-035 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 12:14  T-040 → building
+- 2026-11-11 12:15  T-040 implement: $1.10, 26 turns, 103s
+- 2026-11-11 12:16  T-040 review: $0.26, 4 turns, 8s
+- 2026-11-11 12:16  T-040 review round 1: pass (0 findings)
+- 2026-11-11 12:16  T-040 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 12:16  T-044 → building
+- 2026-11-11 12:20  T-044 implement: $1.01, 23 turns, 277s
+- 2026-11-11 12:21  T-044 review: $0.24, 3 turns, 7s
+- 2026-11-11 12:21  T-044 review round 1: pass (0 findings)
+- 2026-11-11 12:21  T-049 filed in inbox from T-044: Help "seen" flag can be lost if the page unloads right after
+- 2026-11-11 12:21  T-044 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 12:21  T-045 → building
+- 2026-11-11 12:21  T-045 implement: $0.48, 3 turns, 15s
+- 2026-11-11 12:21  T-045 → needs-decision (see decisions/T-045.md)
+- 2026-11-11 12:21  T-046 → building
+- 2026-11-11 12:24  T-046 implement: $1.29, 43 turns, 176s
+- 2026-11-11 12:24  T-046 review: $0.25, 6 turns, 13s
+- 2026-11-11 12:24  T-046 review round 1: pass (0 findings)
+- 2026-11-11 12:24  T-046 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-11 12:24  T-047 → building
+- 2026-11-11 12:26  T-047 implement: $1.05, 26 turns, 96s
+- 2026-11-11 12:26  T-047 → needs-decision (see decisions/T-047.md)
+- 2026-11-12 09:13  owner: launch day moves to 2026-11-01 (T-050)
+- 2026-11-12 09:13  T-050 → building
+- 2026-11-12 09:16  T-050 implement: $1.48, 37 turns, 203s
+- 2026-11-12 09:17  T-050 review: $0.30, 6 turns, 25s
+- 2026-11-12 09:17  T-050 review round 1: pass (0 findings)
+- 2026-11-12 09:17  T-050 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 11:38  factory: agents now run isolated (no MCP servers/connectors, no user plugins, no skills): 28 built-in tools instead of 669

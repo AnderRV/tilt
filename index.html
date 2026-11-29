@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tilt — a daily sliding-tile puzzle</title>
+    <meta name="description" content="A new 8×8 puzzle every day. Tilt the board to slide the tiles into the target shape in as few moves as you can." />
+    <meta name="theme-color" content="#3a3f4b" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tilt — a daily sliding-tile puzzle" />
+    <meta property="og:description" content="A new 8×8 puzzle every day. Tilt the board to slide the tiles into the target shape." />
+    <meta property="og:image" content="./og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="An 8×8 Tilt board with coloured tiles" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tilt — a daily sliding-tile puzzle" />
+    <meta name="twitter:description" content="A new 8×8 puzzle every day. Tilt the board to slide the tiles into the target shape." />
+    <meta name="twitter:image" content="./og.png" />
+  </head>
+  <body>
+    <h1>Tilt</h1>
+    <div class="controls days">
+      <button id="prev-day" class="nav" type="button"><span aria-hidden="true">‹</span><span class="sr-only">Previous day</span></button>
+      <p id="puzzle-no" class="label"></p>
+      <button id="next-day" class="nav" type="button"><span class="sr-only">Next day</span><span aria-hidden="true">›</span></button>
+    </div>
+    <div class="hud">
+      <div class="stack">
+        <span class="label">Target</span>
+        <div id="target" role="img" aria-label="Target shape"></div>
+      </div>
+      <div class="scores">
+      <div class="stack">
+        <span class="label">Tilts</span>
+        <output id="moves" aria-label="Tilts">0</output>
+      </div>
+      <div class="stack">
+        <span class="label">Par</span>
+        <output id="par" aria-label="Par"></output>
+      </div>
+      </div>
+    </div>
+    <div class="controls actions">
+      <div class="group game">
+        <button id="undo" type="button" aria-keyshortcuts="Z Backspace">Undo</button>
+        <button id="restart" type="button" aria-keyshortcuts="R">Restart</button>
+      </div>
+      <div class="group meta">
+        <button id="stats-open" type="button" aria-haspopup="dialog">Stats</button>
+        <button id="help-open" type="button" aria-haspopup="dialog" aria-label="How to play">?</button>
+      </div>
+    </div>
+    <p id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    <div class="play">
+    <div id="board" role="application" tabindex="0"
+      aria-label="Board. Use the arrow keys to tilt up, down, left or right."
+      aria-describedby="announce"></div>
+    <section id="win" hidden aria-label="Result">
+      <p id="status" role="status" aria-live="polite"></p>
+      <dl class="stats">
+        <div><dt>Played</dt><dd id="stat-played">0</dd></div>
+        <div><dt>Wins at par</dt><dd id="stat-par">0</dd></div>
+        <div><dt>Streak</dt><dd id="stat-streak">0</dd></div>
+      </dl>
+      <button id="share" type="button">Share</button>
+      <span id="share-msg" aria-live="polite"></span>
+    </section>
+    </div>
+    <dialog id="stats-dialog" aria-labelledby="stats-title">
+      <h2 id="stats-title">Stats</h2>
+      <dl class="stats">
+        <div><dt>Played</dt><dd id="dlg-played">0</dd></div>
+        <div><dt>Wins at par</dt><dd id="dlg-par">0</dd></div>
+        <div><dt>Streak</dt><dd id="dlg-streak">0</dd></div>
+      </dl>
+      <div id="dlg-today" hidden>
+        <p id="dlg-result"></p>
+        <button id="dlg-share" type="button">Share</button>
+        <span id="dlg-share-msg" aria-live="polite"></span>
+      </div>
+      <button id="stats-close" type="button">Close</button>
+    </dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <h2 id="help-title">How to play</h2>
+      <div class="help-demo" aria-hidden="true">
+        <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+        <span class="cell tile c0 demo-tile"><span class="sym">●</span></span>
+        <span class="cell tile c2 demo-tile"><span class="sym">■</span></span>
+        <span class="cell tile c3 demo-tile"><span class="sym">◆</span></span>
+      </div>
+      <ul class="help-list">
+        <li>Tilt the board with the arrow keys or a swipe.</li>
+        <li>Every tile slides until it hits a wall or another tile.</li>
+        <li>Match the <strong>Target</strong> shape.</li>
+        <li><strong>Par</strong> is the fewest tilts possible. Can you match it?</li>
+        <li><strong>Undo</strong> (Z) takes back a tilt; <strong>Restart</strong> (R) starts over.</li>
+      </ul>
+      <button id="help-close" type="button">Play</button>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
