@@ -263,6 +263,22 @@ body.won #board { outline: 4px solid #30a46c; outline-offset: 3px; }
 #help-close,
 #stats-close { font: inherit; min-width: 44px; min-height: 44px; margin-top: 12px; padding: 0.5rem 1.25rem; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
 
+/* T-058: new-day notice, in normal flow above the title like the test banner. */
+body.new-day { --banner: 52px; }
+#new-day {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  margin: 0 0 4px; padding: 0.25rem 0.25rem 0.25rem 0.875rem; border-radius: 0.5rem;
+  background: var(--slate); color: #fff; font-size: 0.9rem;
+  /* Phones scroll to the focused board, past the title; sticky keeps the notice on screen. */
+  position: sticky; top: 4px; z-index: 5; box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+}
+#new-day[hidden] { display: none; }
+#new-day button {
+  font: inherit; font-weight: 700; min-height: 44px; padding: 0.375rem 1rem; border-radius: 6px; border: 0;
+  background: #fff; color: var(--slate); cursor: pointer; touch-action: manipulation;
+}
+#new-day button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
 /* T-031: in normal flow above the title, so it never covers the board or controls. */
 body.test-mode { --banner: 32px; }
 #test-banner {

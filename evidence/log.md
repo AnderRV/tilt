@@ -439,3 +439,9 @@ merge: day keeps going back past launch day forever - not something we can merge
 - 2026-11-29 13:25  T-057 review round 3: pass (0 findings)
 - 2026-11-29 13:25  T-057 → live (built to dist/ (run `npx vite preview` to see it live))
 - 2026-11-29 13:25  T-059 → dropped (duplicate of T-058)
+- 2026-11-29 13:40  T-058 → ready (answered: B — show a 'New puzzle available' notice with a button; the current game stays playable and counts for its own day)
+- 2026-11-29 13:40  T-058 → building
+- 2026-11-29 13:46  T-058 implement: $1.30, 55 turns, 325s
+- 2026-11-29 13:46  T-058 review: $0.07, 3 turns, 10s
+- 2026-11-29 13:46  T-058 review round 1: pass (0 findings)
+- 2026-11-29 13:46  T-058 → live (built to dist/ (run `npx vite preview` to see it live))

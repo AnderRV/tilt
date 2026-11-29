@@ -234,6 +234,37 @@ if (el && targetEl && movesEl && statusEl) {
   });
   if (!helpSeen()) openHelp();
 
+  // Decision T-058 (B): when the UTC day changes in an open tab, keep the current game (it still counts
+  // for its own day) and show a notice whose button loads the new day's puzzle.
+  // A timer covers a visible tab; visibilitychange/focus cover a tab whose timers were suspended while hidden.
+  if (!testMode) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const checkDay = (): void => {
+      clearTimeout(timer);
+      const now = new Date();
+      if (utcDateKey(now) !== today) {
+        document.removeEventListener('visibilitychange', checkDay);
+        window.removeEventListener('focus', checkDay);
+        const notice = byId('new-day');
+        if (notice && notice.hidden) {
+          notice.hidden = false;
+          document.body.classList.add('new-day');
+        }
+        return;
+      }
+      const midnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      timer = setTimeout(checkDay, midnight - now.getTime() + 1000);
+    };
+    byId('new-day-go')?.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('date');
+      location.assign(url);
+    });
+    document.addEventListener('visibilitychange', checkDay);
+    window.addEventListener('focus', checkDay);
+    checkDay();
+  }
+
   let start: { x: number; y: number } | null = null;
   el.addEventListener('pointerdown', (e) => {
     start = { x: e.clientX, y: e.clientY };

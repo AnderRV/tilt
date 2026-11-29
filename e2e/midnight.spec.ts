@@ -26,19 +26,24 @@ async function solve(page: Page, date: string): Promise<void> {
 const DAY = '2026-11-20';
 const NEXT = '2026-11-21';
 
-test('an open tab keeps its puzzle across midnight UTC; a reload shows the new day', async ({ page }) => {
+test('across midnight UTC an open tab keeps its puzzle and offers the new one (T-058, B)', async ({ page }) => {
   await page.clock.install({ time: new Date(`${DAY}T23:59:30Z`) });
   await page.goto('/');
   const dayLabel = puzzleLabel(puzzleForDate(DAY));
   const nextLabel = puzzleLabel(puzzleForDate(NEXT));
   await expect(page.locator('#puzzle-no')).toContainText(dayLabel);
   await expect(page.locator('#puzzle-no')).not.toContainText('practice');
+  await expect(page.locator('#new-day')).toBeHidden();
 
   // Cross midnight with the page left open: 23:59:30 → 00:00:30.
   await page.clock.runFor(60_000);
   expect(await page.evaluate(() => new Date().toISOString())).toMatch(new RegExp(`^${NEXT}T00:00:3`));
 
-  // Observed behaviour: nothing changes. Same puzzle, no "practice" tag, no notice, Next disabled.
+  // The notice appears; the current game is untouched: same puzzle, no "practice" tag, Next disabled.
+  await expect(page.locator('#new-day')).toBeVisible();
+  await expect(page.locator('#new-day')).toContainText('A new puzzle is available');
+  // On screen even where the page has scrolled to the focused board (phones).
+  await expect(page.locator('#new-day')).toBeInViewport();
   await expect(page.locator('#puzzle-no')).toContainText(dayLabel);
   await expect(page.locator('#puzzle-no')).not.toContainText('practice');
   await expect(page.locator('#next-day')).toBeDisabled();
@@ -49,15 +54,57 @@ test('an open tab keeps its puzzle across midnight UTC; a reload shows the new d
   await expect(page.locator('#stat-streak')).toHaveText('1');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tilt.stats.v1') ?? '{}'));
   expect(stored.lastDate).toBe(DAY);
+  await expect(page.locator('#new-day')).toBeVisible();
 
-  // A reload picks up the new day, unsolved, and the late win keeps the streak alive.
-  await page.reload();
+  // The notice's button loads the new day, unsolved, and the late win keeps the streak alive.
+  await page.getByRole('button', { name: 'Play it' }).click();
   await expect(page.locator('#puzzle-no')).toContainText(nextLabel);
+  await expect(page.locator('#puzzle-no')).not.toContainText('practice');
+  await expect(page.locator('#new-day')).toBeHidden();
   await expect(page.locator('#win')).toBeHidden();
   await expect(page.locator('#moves')).toHaveText('0');
   await solve(page, NEXT);
   await expect(page.locator('#stat-streak')).toHaveText('2');
   await expect(page.locator('#stat-played')).toHaveText('2');
+});
+
+async function setVisibility(page: Page, state: 'hidden' | 'visible'): Promise<void> {
+  await page.evaluate((s) => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => s });
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => s === 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, state);
+}
+
+test('a tab hidden across midnight shows the notice when it becomes visible again', async ({ page }) => {
+  const PRACTICE = '2026-11-19';
+  await page.clock.install({ time: new Date(`${DAY}T23:59:30Z`) });
+  // Start on a practice day, so the button must also drop ?date=.
+  await page.goto(`/?date=${PRACTICE}`);
+  await expect(page.locator('#puzzle-no')).toContainText('practice');
+  // A suspended background tab: the clock jumps past midnight without any timer firing.
+  await setVisibility(page, 'hidden');
+  await page.clock.setSystemTime(new Date(`${NEXT}T07:00:00Z`));
+  await expect(page.locator('#new-day')).toBeHidden();
+
+  await setVisibility(page, 'visible');
+  await expect(page.locator('#new-day')).toBeVisible();
+  // The game in progress is untouched.
+  await expect(page.locator('#puzzle-no')).toContainText(puzzleLabel(puzzleForDate(PRACTICE)));
+
+  await page.getByRole('button', { name: 'Play it' }).click();
+  await expect(page.locator('#puzzle-no')).toContainText(puzzleLabel(puzzleForDate(NEXT)));
+  await expect(page.locator('#puzzle-no')).not.toContainText('practice');
+  expect(new URL(page.url()).searchParams.has('date')).toBe(false);
+  await expect(page.locator('#new-day')).toBeHidden();
+});
+
+test('test mode (?today=) never shows the new-day notice', async ({ page }) => {
+  await page.clock.install({ time: new Date(`${DAY}T23:59:30Z`) });
+  await page.goto(`/?today=${DAY}`);
+  await page.clock.runFor(60_000);
+  await expect(page.locator('#test-banner')).toBeVisible();
+  await expect(page.locator('#new-day')).toBeHidden();
 });
 
 test('streak across real days: win, next day win, skip a day, win → 1, 2, 1', async ({ page }) => {
