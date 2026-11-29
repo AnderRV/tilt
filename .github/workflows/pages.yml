@@ -30,9 +30,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Lint, typecheck, unit tests, build (with BASE_PATH) and JS budget.
+      # T-053: configure-pages first, so its base_url (e.g. https://anderrv.github.io/tilt) is known at build time.
+      - id: pages
+        uses: actions/configure-pages@v5
+      # Lint, typecheck, unit tests, build (with BASE_PATH and SITE_URL) and JS budget.
+      # SITE_URL makes og:image, twitter:image and og:url absolute for social crawlers.
       - run: npm run check
-      - uses: actions/configure-pages@v5
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

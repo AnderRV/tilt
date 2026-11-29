@@ -403,3 +403,9 @@ merge: day keeps going back past launch day forever - not something we can merge
 - 2026-11-29 12:16  T-052 review round 1: pass (0 findings)
 - 2026-11-29 12:16  T-053 filed in inbox from T-052 review: Follow-ups from the T-052 review
 - 2026-11-29 12:16  T-052 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 12:36  owner: absolute share URLs + moves→tilts wording (T-053)
+- 2026-11-29 12:36  T-053 → building
+- 2026-11-29 12:39  T-053 implement: $0.79, 38 turns, 175s
+- 2026-11-29 12:39  T-053 review: $0.09, 5 turns, 10s
+- 2026-11-29 12:39  T-053 review round 1: pass (0 findings)
+- 2026-11-29 12:39  T-053 → live (built to dist/ (run `npx vite preview` to see it live))

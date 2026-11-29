@@ -10,7 +10,7 @@ test('a second Right tilt moves nothing and does not count', async ({ page }) =>
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#moves')).toHaveText('1');
-  await expect(page.locator('#announce')).toHaveText('Nothing moves');
+  await expect(page.locator('#announce')).toHaveText('Nothing slides');
   await expect(page.locator('#board')).toHaveClass(/bump/);
   await page.keyboard.press('z');
   await expect(page.locator('#moves')).toHaveText('0');

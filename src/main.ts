@@ -164,7 +164,8 @@ if (el && targetEl && movesEl && statusEl) {
       el.classList.remove('bump');
       void el.offsetWidth; // restart the animation on repeated presses
       el.classList.add('bump');
-      announce('Nothing moves');
+      // T-053: player-facing copy says "tilts"/"slides", never "moves" (owner decision).
+      announce('Nothing slides');
       return;
     }
     render({ prev, dir: d });
