@@ -25,6 +25,7 @@ function logNormalScore(value: number, p10: number, median: number): number {
   return Math.min(1, Math.max(0, erfc(std) / 2));
 }
 
+// Chromium-only: playwright.config.ts runs this file only in the chromium project (T-051).
 test.use({ ...devices['Moto G4'] });
 
 test('mobile performance score >= 95', async ({ page, browserName }) => {

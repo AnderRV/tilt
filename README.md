@@ -30,7 +30,7 @@ The loop runs locally with the `claude` CLI. Agents run with no MCP servers, con
 
 ```bash
 npm run check   # lint, typecheck, unit tests, build, size budget
-npm run e2e     # browser tests, accessibility and performance
+npm run e2e     # browser tests in Chromium, Safari (desktop + iPhone) and Firefox, plus accessibility and performance
 ```
 
 ## License

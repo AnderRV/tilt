@@ -390,3 +390,9 @@ merge: day keeps going back past launch day forever - not something we can merge
 - 2026-11-12 09:17  T-050 review round 1: pass (0 findings)
 - 2026-11-12 09:17  T-050 → live (built to dist/ (run `npx vite preview` to see it live))
 - 2026-11-29 11:38  factory: agents now run isolated (no MCP servers/connectors, no user plugins, no skills): 28 built-in tools instead of 669
+- 2026-11-29 11:59  owner: cross-browser e2e (T-051) after manual run 164/174, no product bugs
+- 2026-11-29 11:59  T-051 → building
+- 2026-11-29 12:02  T-051 implement: $0.89, 37 turns, 144s
+- 2026-11-29 12:02  T-051 review: $0.21, 3 turns, 8s
+- 2026-11-29 12:02  T-051 review round 1: pass (0 findings)
+- 2026-11-29 12:02  T-051 → live (built to dist/ (run `npx vite preview` to see it live))

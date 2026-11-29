@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { equals, tilt } from '../src/engine/board';
 import { puzzleForDate } from '../src/engine/daily';
+import { grantClipboard } from './clipboard';
 
 const KEYS = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' } as const;
 const DATE = '2026-11-10';
@@ -17,8 +18,8 @@ function solution(): (keyof typeof KEYS)[] {
   return out;
 }
 
-test('solved today stays solved after reload, with stats and Share', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('solved today stays solved after reload, with stats and Share', async ({ page, context, browserName }) => {
+  await grantClipboard(context, browserName);
   await page.clock.setFixedTime(new Date(`${DATE}T12:00:00Z`));
   await page.goto('/');
   const moves = solution();

@@ -2,12 +2,13 @@ import { expect, test } from '@playwright/test';
 import { equals, tilt } from '../src/engine/board';
 import { puzzleForDate } from '../src/engine/daily';
 import { shareText } from '../src/meta/share';
+import { canReadClipboard, grantClipboard } from './clipboard';
 
 const KEYS = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' } as const;
 
 // T-040 (decision B): the Stats dialog shows today's result + Share once today is solved.
-test('stats dialog hides today before a win and shows result + Share after, also on reload', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('stats dialog hides today before a win and shows result + Share after, also on reload', async ({ page, context, browserName }) => {
+  await grantClipboard(context, browserName);
   await page.clock.setFixedTime(new Date('2026-11-01T12:00:00Z'));
   await page.addInitScript(() => localStorage.setItem('tilt.help.seen.v1', '1'));
   const p = puzzleForDate('2026-11-01');
@@ -37,5 +38,7 @@ test('stats dialog hides today before a win and shows result + Share after, also
   if (shot) await page.screenshot({ path: shot });
   await page.locator('#dlg-share').click();
   await expect(page.locator('#dlg-share-msg')).toHaveText('Copied!');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(shareText('Tilt #1', n, p.par));
+  if (canReadClipboard(browserName)) {
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(shareText('Tilt #1', n, p.par));
+  }
 });
