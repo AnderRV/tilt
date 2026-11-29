@@ -409,3 +409,33 @@ merge: day keeps going back past launch day forever - not something we can merge
 - 2026-11-29 12:39  T-053 review: $0.09, 5 turns, 10s
 - 2026-11-29 12:39  T-053 review round 1: pass (0 findings)
 - 2026-11-29 12:39  T-053 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 13:11  owner: pre-showcase checks T-054..T-057
+- 2026-11-29 13:11  T-054 → building
+- 2026-11-29 13:13  T-054 implement: $0.95, 26 turns, 124s
+- 2026-11-29 13:13  T-054 review: $0.05, 3 turns, 7s
+- 2026-11-29 13:13  T-054 review round 1: pass (0 findings)
+- 2026-11-29 13:14  T-054 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 13:14  T-055 → building
+- 2026-11-29 13:16  T-055 implement: $0.67, 27 turns, 176s
+- 2026-11-29 13:17  T-055 review: $0.22, 4 turns, 10s
+- 2026-11-29 13:17  T-055 review round 1: pass (0 findings)
+- 2026-11-29 13:17  T-058 filed in inbox from T-055: An open tab keeps yesterday's puzzle after midnight UTC
+- 2026-11-29 13:17  T-059 filed in inbox from T-055 review: Follow-ups from the T-055 review
+- 2026-11-29 13:17  T-055 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 13:17  T-056 → building
+- 2026-11-29 13:18  T-056 implement: $0.49, 24 turns, 82s
+- 2026-11-29 13:18  T-056 review: $0.06, 6 turns, 9s
+- 2026-11-29 13:18  T-056 review round 1: pass (0 findings)
+- 2026-11-29 13:18  T-056 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 13:18  T-057 → building
+- 2026-11-29 13:21  T-057 implement: $0.52, 20 turns, 154s
+- 2026-11-29 13:21  T-057 review: $0.07, 7 turns, 17s
+- 2026-11-29 13:21  T-057 review round 1: fix (2 findings)
+- 2026-11-29 13:22  T-057 implement: $0.23, 13 turns, 37s
+- 2026-11-29 13:22  T-057 review: $0.05, 3 turns, 10s
+- 2026-11-29 13:22  T-057 review round 2: fix (2 findings)
+- 2026-11-29 13:25  T-057 implement: $0.38, 15 turns, 174s
+- 2026-11-29 13:25  T-057 review: $0.06, 3 turns, 7s
+- 2026-11-29 13:25  T-057 review round 3: pass (0 findings)
+- 2026-11-29 13:25  T-057 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 13:25  T-059 → dropped (duplicate of T-058)

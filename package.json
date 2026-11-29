@@ -11,7 +11,8 @@
     "check": "tsc --noEmit && oxlint src tests e2e scripts && vitest run && vite build && node scripts/budget.mjs",
     "e2e": "playwright test",
     "lint": "oxlint src tests e2e scripts",
-    "budget": "node scripts/budget.mjs"
+    "budget": "node scripts/budget.mjs",
+    "sweep": "vitest run --config vitest.sweep.config.ts --silent=false --reporter=verbose"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

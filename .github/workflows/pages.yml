@@ -1,4 +1,5 @@
 # T-052: build and deploy Tilt to GitHub Pages on every push to main.
+# T-057: the four-browser Playwright suite (job `e2e`) gates the deploy alongside `build`.
 # One-time setup in GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions.
 name: Deploy to GitHub Pages
 
@@ -18,6 +19,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # T-057: full e2e suite in Chromium, desktop Safari, iPhone Safari and Firefox (plus the /tilt/ subpath project).
+  # Separate job, in parallel with `build`: it must NOT inherit build's BASE_PATH, because playwright.config.ts
+  # builds its own root-served site and its own /tilt/ site.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Tests need no Pages or OIDC access; override the workflow-level grant.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Browser binaries are cached per Playwright version (pinned by package-lock.json).
+      # OS packages (--with-deps) cannot be cached this way and are installed on every run.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npx playwright test --reporter=list,html
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
   build:
     runs-on: ubuntu-latest
     env:
@@ -43,7 +79,8 @@ jobs:
           path: dist
 
   deploy:
-    needs: build
+    # T-057: a failing e2e or build job blocks the deploy.
+    needs: [build, e2e]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
