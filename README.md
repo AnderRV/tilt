@@ -33,6 +33,14 @@ npm run check   # lint, typecheck, unit tests, build, size budget
 npm run e2e     # browser tests in Chromium, Safari (desktop + iPhone) and Firefox, plus accessibility and performance
 ```
 
+## Deploy to GitHub Pages
+
+`.github/workflows/pages.yml` builds, checks and deploys the game on every push to `main`. It sets the base path to the repository name, so the site works at `https://<user>.github.io/<repo>/`.
+
+One-time setup in GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+To try the Pages build locally: `BASE_PATH=/tilt/ npm run build`.
+
 ## License
 
 MIT, see `LICENSE`.

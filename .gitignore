@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-subpath/
 test-results/
 playwright-report/
 runs/*/*.log

@@ -396,3 +396,10 @@ merge: day keeps going back past launch day forever - not something we can merge
 - 2026-11-29 12:02  T-051 review: $0.21, 3 turns, 8s
 - 2026-11-29 12:02  T-051 review round 1: pass (0 findings)
 - 2026-11-29 12:02  T-051 → live (built to dist/ (run `npx vite preview` to see it live))
+- 2026-11-29 12:13  owner: make it GitHub Pages-ready (T-052)
+- 2026-11-29 12:13  T-052 → building
+- 2026-11-29 12:15  T-052 implement: $0.66, 23 turns, 160s
+- 2026-11-29 12:16  T-052 review: $0.25, 6 turns, 15s
+- 2026-11-29 12:16  T-052 review round 1: pass (0 findings)
+- 2026-11-29 12:16  T-053 filed in inbox from T-052 review: Follow-ups from the T-052 review
+- 2026-11-29 12:16  T-052 → live (built to dist/ (run `npx vite preview` to see it live))
